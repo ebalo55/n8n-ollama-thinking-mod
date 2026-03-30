@@ -1,0 +1,24 @@
+diff --git a/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/image/analyze.operation.ts b/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/image/analyze.operation.ts
+index 7cf3fdf850..66cd86ad63 100644
+--- a/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/image/analyze.operation.ts
++++ b/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/image/analyze.operation.ts
+@@ -75,6 +75,19 @@ const properties: INodeProperties[] = [
+ 		type: 'collection',
+ 		default: {},
+ 		options: [
++			{
++				displayName: 'Thinking Mode',
++				name: 'think',
++				type: 'options',
++				default: 'default',
++				description: 'Control whether the model reasons internally before responding',
++				options: [
++					// eslint-disable-next-line n8n-nodes-base/node-param-display-name-miscased
++					{ name: 'Default (model decides)', value: 'default' },
++					{ name: 'Disabled', value: false },
++					{ name: 'Enabled', value: true },
++				],
++			},
+ 			{
+ 				displayName: 'System Message',
+ 				name: 'system',

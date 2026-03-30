@@ -1,0 +1,27 @@
+diff --git a/packages/@n8n/nodes-langchain/nodes/llms/LMChatOllama/LmChatOllama.node.ts b/packages/@n8n/nodes-langchain/nodes/llms/LMChatOllama/LmChatOllama.node.ts
+index 0bb1885f76..f82ff15f32 100644
+--- a/packages/@n8n/nodes-langchain/nodes/llms/LMChatOllama/LmChatOllama.node.ts
++++ b/packages/@n8n/nodes-langchain/nodes/llms/LMChatOllama/LmChatOllama.node.ts
+@@ -59,7 +59,7 @@ export class LmChatOllama implements INodeType {
+ 		const credentials = await this.getCredentials('ollamaApi');
+ 
+ 		const modelName = this.getNodeParameter('model', itemIndex) as string;
+-		const options = this.getNodeParameter('options', itemIndex, {}) as ChatOllamaInput;
++		const options = this.getNodeParameter('options', itemIndex, {}) as Omit<ChatOllamaInput, 'think'> & { think?: 'default' | boolean };
+ 		const headers = credentials.apiKey
+ 			? {
+ 					Authorization: `Bearer ${credentials.apiKey as string}`,
+@@ -69,8 +69,12 @@ export class LmChatOllama implements INodeType {
+ 		const fetchWithTimeout = async (input: RequestInfo | URL, init?: RequestInit) =>
+ 			await proxyFetch(input, init, {});
+ 
++		if (options.think && options.think === 'default') {
++			delete options.think;
++		}
++
+ 		const model = new ChatOllama({
+-			...options,
++			...(options as ChatOllamaInput),
+ 			baseUrl: credentials.baseUrl as string,
+ 			model: modelName,
+ 			format: options.format === 'default' ? undefined : options.format,

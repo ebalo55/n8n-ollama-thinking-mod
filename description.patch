@@ -1,0 +1,24 @@
+diff --git a/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/description.ts b/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/description.ts
+index f91c9a1148..6a27d75fc3 100644
+--- a/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/description.ts
++++ b/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/description.ts
+@@ -70,6 +70,19 @@ export const ollamaOptions: INodeProperties = {
+ 	type: 'collection',
+ 	default: {},
+ 	options: [
++		{
++			displayName: 'Thinking Mode',
++			name: 'think',
++			type: 'options',
++    	default: 'default',
++			description: 'Control whether the model reasons internally before responding',
++			options: [
++				// eslint-disable-next-line n8n-nodes-base/node-param-display-name-miscased
++				{ name: 'Default (model decides)', value: 'default' },
++				{ name: 'Disabled', value: false },
++				{ name: 'Enabled', value: true },
++			],
++		},
+ 		{
+ 			displayName: 'Sampling Temperature',
+ 			name: 'temperature',

@@ -1,0 +1,15 @@
+diff --git a/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/LmOllama.node.ts b/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/LmOllama.node.ts
+index c48cf07fc9..86394f905a 100644
+--- a/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/LmOllama.node.ts
++++ b/packages/@n8n/nodes-langchain/nodes/llms/LMOllama/LmOllama.node.ts
+@@ -64,6 +64,10 @@ export class LmOllama implements INodeType {
+ 				}
+ 			: undefined;
+ 
++		if (options && 'think' in options && options.think === 'default') {
++			delete options.think;
++		}
++
+ 		const model = new Ollama({
+ 			baseUrl: credentials.baseUrl as string,
+ 			model: modelName,

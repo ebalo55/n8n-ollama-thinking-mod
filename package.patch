@@ -1,0 +1,13 @@
+diff --git a/packages/@n8n/nodes-langchain/package.json b/packages/@n8n/nodes-langchain/package.json
+index 781461a349..2424ceb74b 100644
+--- a/packages/@n8n/nodes-langchain/package.json
++++ b/packages/@n8n/nodes-langchain/package.json
+@@ -225,7 +225,7 @@
+     "@langchain/groq": "1.0.2",
+     "@langchain/mistralai": "1.0.1",
+     "@langchain/mongodb": "1.0.1",
+-    "@langchain/ollama": "1.0.2",
++    "@langchain/ollama": "1.0.3",
+     "@langchain/openai": "catalog:",
+     "@langchain/pinecone": "1.0.1",
+     "@langchain/qdrant": "1.0.1",

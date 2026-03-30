@@ -1,0 +1,45 @@
+diff --git a/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/text/message.operation.ts b/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/text/message.operation.ts
+index d8bdfd4ae8..c9be4fc367 100644
+--- a/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/text/message.operation.ts
++++ b/packages/@n8n/nodes-langchain/nodes/vendors/Ollama/actions/text/message.operation.ts
+@@ -74,6 +74,19 @@ const properties: INodeProperties[] = [
+ 		type: 'collection',
+ 		default: {},
+ 		options: [
++			{
++				displayName: 'Thinking Mode',
++				name: 'think',
++				type: 'options',
++				default: 'default',
++				description: 'Control whether the model reasons internally before responding',
++				options: [
++					// eslint-disable-next-line n8n-nodes-base/node-param-display-name-miscased
++					{ name: 'Default (model decides)', value: 'default' },
++					{ name: 'Disabled', value: false },
++					{ name: 'Enabled', value: true },
++				],
++			},
+ 			{
+ 				displayName: 'System Message',
+ 				name: 'system',
+@@ -392,10 +405,20 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
+ 			.filter(Boolean);
+ 	}
+ 
++	let think: boolean | undefined = undefined;
++	if (processedOptions && 'think' in processedOptions && processedOptions.think === 'default') {
++		delete processedOptions.think;
++	}
++	else if (processedOptions && 'think' in processedOptions) {
++		think = processedOptions.think as boolean;
++		delete processedOptions.think;
++	}
++
+ 	const body = {
+ 		model,
+ 		messages,
+ 		stream: false,
++		think,
+ 		tools,
+ 		options: processedOptions,
+ 	};
